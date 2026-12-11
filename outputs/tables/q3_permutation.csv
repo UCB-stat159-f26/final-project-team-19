@@ -1,0 +1,16 @@
+sample,event_type,outcome,n_event_days,n_control_days,mean_difference,p_value,p_value_holm,significant_holm
+all_events,home_football_game,calls,19,47,11.931690929451293,0.025197480251974803,0.27717228277172284,False
+all_events,home_football_game,stops,19,47,-0.5498320268757002,0.7122287771222878,1.0,False
+all_events,home_football_game,crimes,19,47,0.8320268756998885,0.6802319768023197,1.0,False
+all_events,welcome_period,calls,35,250,4.188571428571436,0.20087991200879912,1.0,False
+all_events,welcome_period,stops,35,250,1.2188571428571429,0.3501649835016498,1.0,False
+all_events,welcome_period,crimes,35,250,1.0931428571428548,0.38966103389661033,1.0,False
+all_events,rrr_week,calls,30,190,8.898245614035105,0.0065993400659934,0.0791920807919208,False
+all_events,rrr_week,stops,30,190,-1.159649122807016,0.44625537446255376,1.0,False
+all_events,rrr_week,crimes,30,190,1.4157894736842103,0.30786921307869214,1.0,False
+all_events,finals_week,calls,30,180,5.305555555555557,0.10588941105889411,1.0,False
+all_events,finals_week,stops,30,180,-0.7388888888888889,0.644035596440356,1.0,False
+all_events,finals_week,crimes,30,180,0.9111111111111114,0.4988501149885011,1.0,False
+football_sensitivity,home_football_game,calls,16,40,10.4375,0.0494950504949505,0.1484851514848515,False
+football_sensitivity,home_football_game,stops,16,40,-0.47499999999999964,0.7821217878212179,1.0,False
+football_sensitivity,home_football_game,crimes,16,40,0.3625000000000007,0.8677132286771323,1.0,False

@@ -22,3 +22,11 @@ What we changed or verified: Successfully generated 331,279 cleaned observations
 [2026-12-10] Task: Q3 campus event functions and unit tests |
 What ChatGPT did: Wrote event flagging, matched control selection, seeded permutation testing, and 12 additional pytest tests. |
 What we changed or verified: Implemented football overlap priority, holiday exclusions, weekday matching, and reproducibility; test execution pending.
+
+[2026-12-10] Task: Q3 campus event analysis notebook |
+What ChatGPT did: Wrote daily aggregation, matched comparisons, bootstrap intervals, negative binomial regressions, permutation tests, sensitivity analysis and visualization code. |
+What we changed or verified: Successfully generated five tables and one figure, completed all 12 primary regression and permutation comparisons, and confirmed all models converged.
+
+[2026-12-10] Task: Q3 campus event analysis and results verification |
+What ChatGPT did: Wrote the statistical analysis notebook and reviewed the four generated results tables, including model diagnostics, regression estimates, permutation tests and sensitivity comparisons. |
+What we changed or verified: Confirmed all six models converged, all required comparisons were completed, and identified limitations concerning temporal dependence and multiple comparisons.
