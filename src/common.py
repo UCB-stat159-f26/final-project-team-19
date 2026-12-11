@@ -51,7 +51,7 @@ def add_time_columns(df, ts_col):
     out["timestamp"] = ts
     out["date"] = ts.dt.strftime("%Y-%m-%d")
     out["hour"] = ts.dt.hour.astype(int)
-    out["dow"] = ts.dt.dayofweek.astype(int)
+    out["dow"] = ts.dt.day_of_week.astype(int)
     if "beat" not in out.columns:
         out["beat"] = pd.NA
     return out
