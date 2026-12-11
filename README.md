@@ -40,7 +40,7 @@ The study window is where all three overlap. Calls for Service starts on 2021-01
 | `beat` | always empty (no beat field in the source data); kept for a consistent schema |
 
 These are created by `src.common.add_time_columns` and filtered with `src.common.restrict_window`. Dataset-specific columns:
-* `calls.csv`: `public_initiated` (bool: `Source` is not "Officer Initiated"), plus `source`, `call_type`, `priority`
+* `calls.csv`: `public_initiated` (bool: `Source` is present and not "Officer Initiated", "On View" or "Traffic Stop"), plus `source`, `call_type`, `priority`
 * `stops.csv`: one row per stop (not per person), `stop_id`, `resp_to_call` (bool)
 * `crime.csv`: `case_number`, `incident_type`, `statute_type`, `block_address`, `on_the_hour`
 
