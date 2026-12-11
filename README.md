@@ -15,6 +15,14 @@ Police stops are partly proactive (officers choose where and when to stop people
 
 All results are observational associations, not causal effects. See the main narrative notebook for assumptions and limitations.
 
+## Results summary
+
+* **Q1.** Stops recorded as responding to a call rise with same-day public calls (IRR 1.47 per 100 extra calls, 95% CI 1.22 to 1.77). Proactive stops, now 83% of stops in 2026 (up from 62% in 2021), show no clear association with calls on the same day or over the following week.
+* **Q2.** Public calls and reported crime share a similar hour-of-week rhythm (Jensen-Shannon divergence 0.013, or 0.007 using exact crime times only). Stops diverge more (0.018 from calls), with about 15 stops per 100 public calls at 10 to 11 pm versus about 4 at 5 to 6 am.
+* **Q3.** Public calls rise around campus events, most clearly in RRR week (+9%, Holm-adjusted p = 0.003), as does reported crime (+12%). Stops show no detectable change on any event type.
+
+All findings are observational associations. See the main narrative notebook for methods, assumptions and limitations.
+
 ## Data
 
 | Dataset | Hub source | Coverage used |

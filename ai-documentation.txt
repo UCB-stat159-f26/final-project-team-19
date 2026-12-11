@@ -60,3 +60,9 @@ What we changed or verified: Successfully rendered all eight available pages loc
 What ChatGPT did: Drafted both sections based on Darren's completed tasks and experiences throughout the project. |
 What we changed or verified: Darren reviewed the drafts for accuracy and consistency with his actual contributions and personal experiences.
 
+[2026-12-10] Task: Teammate onboarding and progress checks | What Claude did: Wrote ChatGPT onboarding and update prompts for Darren and Tiffany, and checked each teammate's branch (tests, processed-data row counts, data contract) before merging | What we changed or verified: Philip reviewed and merged each PR; calls.csv (249,076 public calls) and stops.csv (26,232 stops) matched independent counts.
+
+[2026-12-10] Task: Q2 results and write-up | What Claude did: Wrote a scratch script for preliminary Q2 numbers, then drafted the Q2 results text in the main narrative | What we changed or verified: Ran notebook 05 on the final processed data; numbers matched to 4 decimals and one interval was corrected (0.021 to 0.026).
+
+[2026-12-11] Task: Final integration | What Claude did: Resolved merge conflicts between the Q1, Q3/website and reflection branches (main narrative and this file), added notebook 04 to the website, drafted the conclusion and the README results summary from the saved results | What we changed or verified: All tests pass after the merge; the team reviewed and agreed on the conclusion text.
+
