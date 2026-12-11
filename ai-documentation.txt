@@ -10,3 +10,15 @@ edited everything before it was merged. Each entry says what was checked.
 [2026-12-10] Task: Repository skeleton and Crime Cases lane | What Claude did: Wrote the Makefile (env/data/test/all), environment.yml, README, LICENSE, .gitignore, src/fetch_data.py, src/common.py (add_time_columns, epoch_ms_to_local, restrict_window, clean_crime, aggregate_counts, hour_of_week_profile, js_divergence, bootstrap_js_ci) with 15 pytest tests, notebooks 03 and 05, and data/campus_events.csv from our event calendar | What we changed or verified: Tests pass; notebooks 03 and 05 were executed end to end on synthetic data before the real-data run. While writing tests, Claude found that a percentile bootstrap of the JSD can sit above the estimate because of plug-in bias, and switched to a bias-corrected (basic) interval.
 
 [2026-12-10] Task: Main narrative and contributions template | What Claude did: Drafted 07_main_narrative (motivation, data, methods with justifications, limitations) from facts we verified, with TODO slots for every result, and an 08_contributions_reflections template with headings only | What we changed or verified: Results, conclusion, contributions and reflections are written by the team, not by Claude.
+
+[2026-12-10] Task: Calls for Service data inspection, cleaning function and unit tests |
+What ChatGPT did: Helped inspect the raw dataset and wrote clean_cfs and nine pytest tests following the shared project conventions. |
+What we changed or verified: Verified raw dataset dimensions, columns, source frequencies, duplicate incidents and missing timestamps; function tests pending.
+
+[2026-12-10] Task: Calls for Service cleaning notebook |
+What ChatGPT did: Wrote notebook cells for data cleaning, validation, summaries, visualization and saving processed data. |
+What we changed or verified: Successfully generated 331,279 cleaned observations across 10 columns, a 31.56 MB CSV, two summary tables and a weekly calls figure.
+
+[2026-12-10] Task: Q3 campus event functions and unit tests |
+What ChatGPT did: Wrote event flagging, matched control selection, seeded permutation testing, and 12 additional pytest tests. |
+What we changed or verified: Implemented football overlap priority, holiday exclusions, weekday matching, and reproducibility; test execution pending.
