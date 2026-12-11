@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Raw data is re-downloadable with `make data` and too big for git (~90 MB)
+data/raw/*
+!data/raw/.gitkeep
+
+# Quarto build output
+_site/
+.quarto/
+/.quarto/
+*_files/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Secrets
+.env

@@ -1,0 +1,15 @@
+name: bpd-final
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - numpy=1.26
+  - pandas=2.2
+  - scipy=1.13
+  - statsmodels=0.14
+  - matplotlib=3.8
+  - requests=2.32
+  - jupyterlab=4.2
+  - ipykernel=6.29
+  - nbconvert=7.16
+  - pytest=8.3
