@@ -13,7 +13,7 @@ edited everything before it was merged. Each entry says what was checked.
 
 [2026-12-10] Task: Calls for Service data inspection, cleaning function and unit tests |
 What ChatGPT did: Helped inspect the raw dataset and wrote clean_cfs and nine pytest tests following the shared project conventions. |
-What we changed or verified: Verified raw dataset dimensions, columns, source frequencies, duplicate incidents and missing timestamps; function tests pending.
+What we changed or verified: Verified raw dataset dimensions, columns, source frequencies, duplicate incidents and missing timestamps. All nine cleaning function tests and all 24 repository-wide tests passed.
 
 [2026-12-10] Task: Calls for Service cleaning notebook |
 What ChatGPT did: Wrote notebook cells for data cleaning, validation, summaries, visualization and saving processed data. |
@@ -21,7 +21,7 @@ What we changed or verified: Successfully generated 331,279 cleaned observations
 
 [2026-12-10] Task: Q3 campus event functions and unit tests |
 What ChatGPT did: Wrote event flagging, matched control selection, seeded permutation testing, and 12 additional pytest tests. |
-What we changed or verified: Implemented football overlap priority, holiday exclusions, weekday matching, and reproducibility; test execution pending.
+What we changed or verified: Verified football overlap priority, holiday exclusions, weekday matching and reproducibility. All 21 individual tests and all 36 repository-wide tests passed.
 
 [2026-12-10] Task: Q3 campus event analysis notebook |
 What ChatGPT did: Wrote daily aggregation, matched comparisons, bootstrap intervals, negative binomial regressions, permutation tests, sensitivity analysis and visualization code. |
@@ -30,3 +30,39 @@ What we changed or verified: Successfully generated five tables and one figure, 
 [2026-12-10] Task: Q3 campus event analysis and results verification |
 What ChatGPT did: Wrote the statistical analysis notebook and reviewed the four generated results tables, including model diagnostics, regression estimates, permutation tests and sensitivity comparisons. |
 What we changed or verified: Confirmed all six models converged, all required comparisons were completed, and identified limitations concerning temporal dependence and multiple comparisons.
+
+[2026-12-10] Task: Q1 results interpretation and model robustness | What ChatGPT did: Reviewed notebook outputs, interpreted cross-correlations and IRRs, identified residual autocorrelation, and drafted a lagged-outcome robustness check |
+What we changed or verified: Confirmed all three original models converged, verified dataset totals, and reviewed overdispersion and residual diagnostics; robustness results pending.
+
+[2026-12-10] Task: Q1 robustness verification and results narrative |
+What ChatGPT did: Interpreted lagged-outcome robustness results and drafted the main narrative results section using actual regression and cross-correlation outputs |
+What we changed or verified: Confirmed that the same-day responsive association remains similar after controlling for previous-day stops.
+
+[2026-12-10] Task: Q1 statistical functions | What ChatGPT did: Helped write cross-correlation, calendar adjustment, and negative binomial regression functions | What we changed or verified: Executed the functions on the processed datasets and verified model convergence.
+
+[2026-12-10] Task: Unit testing and debugging | What ChatGPT did: Wrote synthetic unit tests and helped resolve missing imports and terminal directory errors | What we changed or verified: Checked function behavior using known simulated relationships and seed 159.
+
+[2026-12-10] Task: Q1 analysis notebook | What ChatGPT did: Wrote code for daily aggregation, visualization, regression, overdispersion diagnostics, and residual autocorrelation | What we changed or verified: Verified dataset totals and executed the three regression models.
+
+[2026-12-10] Task: Model robustness | What ChatGPT did: Suggested and implemented a previous-day stop count control | What we changed or verified: Confirmed that the primary responsive stop association remained consistent.
+
+[2026-12-10] Task: Results narrative | What ChatGPT did: Interpreted statistical outputs, drafted the Q1 results section, and helped troubleshoot table display | What we changed or verified: Compared interpretations against actual notebook outputs and acknowledged statistical limitations.
+
+[2026-12-10] Task: Q3 main narrative results section |
+What ChatGPT did: Drafted the interpretation of Q3 results using the generated statistical tables and matched the existing narrative format. |
+What we changed or verified: Cross-checked regression estimates, confidence intervals, adjusted p-values, football sensitivity results and statistical caveats against the saved CSV files.
+
+[2026-12-10] Task: Quarto website configuration and deployment |
+What ChatGPT did: Wrote the Quarto configuration and homepage, and incorporated Philip's updated GitHub Actions workflow. |
+What we changed or verified: Successfully rendered all eight available pages locally, verified HTML outputs and reviewed Quarto's automatic gitignore change.
+
+[2026-12-10] Task: Author contributions and personal reflection |
+What ChatGPT did: Drafted both sections based on Darren's completed tasks and experiences throughout the project. |
+What we changed or verified: Darren reviewed the drafts for accuracy and consistency with his actual contributions and personal experiences.
+
+[2026-12-10] Task: Teammate onboarding and progress checks | What Claude did: Wrote ChatGPT onboarding and update prompts for Darren and Tiffany, and checked each teammate's branch (tests, processed-data row counts, data contract) before merging | What we changed or verified: Philip reviewed and merged each PR; calls.csv (249,076 public calls) and stops.csv (26,232 stops) matched independent counts.
+
+[2026-12-10] Task: Q2 results and write-up | What Claude did: Wrote a scratch script for preliminary Q2 numbers, then drafted the Q2 results text in the main narrative | What we changed or verified: Ran notebook 05 on the final processed data; numbers matched to 4 decimals and one interval was corrected (0.021 to 0.026).
+
+[2026-12-11] Task: Final integration | What Claude did: Resolved merge conflicts between the Q1, Q3/website and reflection branches (main narrative and this file), added notebook 04 to the website, drafted the conclusion and the README results summary from the saved results | What we changed or verified: All tests pass after the merge; the team reviewed and agreed on the conclusion text.
+

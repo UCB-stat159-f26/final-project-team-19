@@ -1,0 +1,63 @@
+
+project:
+  type: website
+  output-dir: _site
+  render:
+    - index.qmd
+    - notebooks/01_clean_stops.ipynb
+    - notebooks/02_clean_calls.ipynb
+    - notebooks/03_clean_crime.ipynb
+    - notebooks/04_q1_calls_lead_stops.ipynb
+    - notebooks/05_q2_hour_of_week.ipynb
+    - notebooks/06_q3_campus_events.ipynb
+    - notebooks/07_main_narrative.ipynb
+    - notebooks/08_contributions_reflections.ipynb
+  resources:
+    - outputs/figures/
+
+website:
+  title: "Police Activity in Berkeley"
+  navbar:
+    left:
+      - text: Home
+        href: index.qmd
+
+      - text: Main Narrative
+        href: notebooks/07_main_narrative.ipynb
+
+      - text: Analysis
+        menu:
+          - text: "01 - Clean Stops"
+            href: notebooks/01_clean_stops.ipynb
+
+          - text: "02 - Clean Calls"
+            href: notebooks/02_clean_calls.ipynb
+
+          - text: "03 - Clean Crime"
+            href: notebooks/03_clean_crime.ipynb
+
+          - text: "04 - Calls and Stops (Q1)"
+            href: notebooks/04_q1_calls_lead_stops.ipynb
+
+          - text: "05 - Hour-of-Week Patterns"
+            href: notebooks/05_q2_hour_of_week.ipynb
+
+          - text: "06 - Campus Events"
+            href: notebooks/06_q3_campus_events.ipynb
+
+      - text: Contributions & Reflections
+        href: notebooks/08_contributions_reflections.ipynb
+
+    right:
+      - icon: github
+        href: https://github.com/UCB-stat159-f26/final-project-team-19
+
+format:
+  html:
+    theme: cosmo
+    toc: true
+    code-fold: true
+    code-tools: true
+
+execute:
+  enabled: false

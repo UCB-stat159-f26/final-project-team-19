@@ -1,11 +1,14 @@
 """Tests for the Stop Data and lagged calls analysis."""
-
+import numpy as np
 import pandas as pd
 import pytest
 
-from src.stops_lag import clean_stops
-
-
+from src.stops_lag import (
+    clean_stops,
+    lagged_crosscorr,
+    remove_calendar_effects,
+    fit_lagged_nb
+)
 @pytest.fixture
 def raw_stops():
     old = pd.DataFrame({
@@ -141,3 +144,127 @@ def test_clean_stops_real_examples():
     assert result["hour"].tolist() == [0, 1]
     assert result["stop_type"].tolist() == ["pedestrian", "vehicle"]
     assert result["resp_to_call"].tolist() == [False, True]
+
+    import numpy as np
+
+from src.stops_lag import (
+    lagged_crosscorr,
+    remove_calendar_effects,
+    fit_lagged_nb
+)
+
+
+def test_crosscorr_known_lag():
+    rng = np.random.default_rng(159)
+
+    x = rng.normal(size=500)
+    y = np.concatenate([np.zeros(3), x[:-3]])
+
+    result = lagged_crosscorr(x, y, max_lag=14)
+
+    peak = result.loc[result["corr"].idxmax()]
+
+    assert peak["lag"] == 3
+    assert np.isclose(peak["corr"], 1.0)
+    assert peak["n"] == 497
+    assert len(result) == 29
+
+
+def test_crosscorr_missing_values():
+    x = [1, 2, np.nan, 4, 5]
+    y = [1, 2, 3, 4, 5]
+
+    result = lagged_crosscorr(x, y, max_lag=0)
+
+    assert result.iloc[0]["n"] == 4
+    assert np.isclose(result.iloc[0]["corr"], 1.0)
+
+
+def test_crosscorr_invalid_inputs():
+    with pytest.raises(ValueError):
+        lagged_crosscorr([1, 2], [1, 2, 3], max_lag=1)
+
+    with pytest.raises(ValueError):
+        lagged_crosscorr([1, 2], [1, 2], max_lag=2)
+
+
+def test_remove_calendar_effects():
+    dates = pd.date_range("2024-01-01", periods=70)
+
+    daily = pd.DataFrame({
+        "dow": dates.day_of_week,
+        "month": dates.month,
+        "year": dates.year,
+        "calls": 10 + 5 * dates.day_of_week
+    })
+
+    residuals = remove_calendar_effects(daily, "calls")
+
+    assert len(residuals) == len(daily)
+    assert np.allclose(residuals, 0, atol=1e-8)
+
+
+def test_remove_calendar_effects_invalid():
+    daily = pd.DataFrame({"calls": [10, 20]})
+
+    with pytest.raises(ValueError):
+        remove_calendar_effects(daily, "calls")
+
+
+def test_fit_lagged_nb_recovery():
+    rng = np.random.default_rng(159)
+
+    n = 1500
+    calls = rng.integers(50, 250, size=n)
+
+    lagged_calls = np.concatenate([
+        [100], calls[:-1]
+    ])
+
+    # Simulate a positive association at lag 1
+    mu = np.exp(1.0 + 0.8 * lagged_calls / 100)
+
+    alpha = 0.3
+    size = 1 / alpha
+    probability = size / (size + mu)
+
+    stops = rng.negative_binomial(size, probability)
+
+    daily = pd.DataFrame({
+        "date": pd.date_range("2021-01-01", periods=n),
+        "calls": calls,
+        "stops": stops
+    })
+
+    result, tidy = fit_lagged_nb(
+        daily,
+        y="stops",
+        x="calls",
+        lags=[0, 1, 2],
+        controls=""
+    )
+
+    lag1 = tidy.loc[
+        tidy["term"] == "calls_lag1"
+    ].iloc[0]
+
+    assert result.mle_retvals["converged"]
+    assert lag1["irr"] > 1
+    assert lag1["ci_lower"] > 1
+    assert "alpha" in tidy["term"].values
+
+
+def test_fit_lagged_nb_invalid_inputs():
+    daily = pd.DataFrame({
+        "calls": [10, 20, 30],
+        "stops": [2, 3, 4]
+    })
+
+    with pytest.raises(ValueError):
+        fit_lagged_nb(daily, lags=[-1], controls="")
+
+    with pytest.raises(ValueError):
+        fit_lagged_nb(daily, lags=[3], controls="")
+
+    with pytest.raises(ValueError):
+        fit_lagged_nb(daily, y="missing", controls="")

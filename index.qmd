@@ -1,0 +1,39 @@
+---
+title: "Police Activity in Berkeley"
+subtitle: "Understanding the Relationship Between Police Enforcement, Public Demand, and Reported Crime"
+---
+
+**STAT 159 · Final Project · Fall 2026**
+
+University of California, Berkeley
+
+## Project Overview
+
+This project investigates the relationship between police enforcement, public demand for police services, and reported crime using publicly available data from the Berkeley Police Transparency Hub.
+
+We analyze three datasets covering January 2021 through May 2026 to understand whether patterns of police enforcement align with public calls for service and reported criminal activity.
+
+## Research Questions
+
+1. Are daily calls for service associated with subsequent police stops?
+2. How do public calls, police stops, and reported crimes differ across the hours of the week?
+3. Is police activity different on campus event days compared with matched non-event days?
+
+Our analyses use reproducible statistical methods, documented data-cleaning procedures, and collaborative version-control practices. All findings are interpreted as observational associations rather than causal effects.
+
+## Explore the Project
+
+- [Main Narrative](notebooks/07_main_narrative.ipynb)
+- [Contributions and Reflections](notebooks/08_contributions_reflections.ipynb)
+- [GitHub Repository](https://github.com/UCB-stat159-f26/final-project-team-19)
+- [Berkeley Police Transparency Hub](https://bpd-transparency-initiative-berkeleypd.hub.arcgis.com/)
+
+## Reproducibility
+
+The source code, analysis notebooks, processed datasets, and documentation are available in our GitHub repository.
+
+Launch an interactive environment through Binder to explore and reproduce our analyses.
+
+[![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/UCB-stat159-f26/final-project-team-19/HEAD)
+
+
