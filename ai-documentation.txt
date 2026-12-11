@@ -13,7 +13,7 @@ edited everything before it was merged. Each entry says what was checked.
 
 [2026-12-10] Task: Calls for Service data inspection, cleaning function and unit tests |
 What ChatGPT did: Helped inspect the raw dataset and wrote clean_cfs and nine pytest tests following the shared project conventions. |
-What we changed or verified: Verified raw dataset dimensions, columns, source frequencies, duplicate incidents and missing timestamps; function tests pending.
+What we changed or verified: Verified raw dataset dimensions, columns, source frequencies, duplicate incidents and missing timestamps. All nine cleaning function tests and all 24 repository-wide tests passed.
 
 [2026-12-10] Task: Calls for Service cleaning notebook |
 What ChatGPT did: Wrote notebook cells for data cleaning, validation, summaries, visualization and saving processed data. |
@@ -21,7 +21,7 @@ What we changed or verified: Successfully generated 331,279 cleaned observations
 
 [2026-12-10] Task: Q3 campus event functions and unit tests |
 What ChatGPT did: Wrote event flagging, matched control selection, seeded permutation testing, and 12 additional pytest tests. |
-What we changed or verified: Implemented football overlap priority, holiday exclusions, weekday matching, and reproducibility; test execution pending.
+What we changed or verified: Verified football overlap priority, holiday exclusions, weekday matching and reproducibility. All 21 individual tests and all 36 repository-wide tests passed.
 
 [2026-12-10] Task: Q3 campus event analysis notebook |
 What ChatGPT did: Wrote daily aggregation, matched comparisons, bootstrap intervals, negative binomial regressions, permutation tests, sensitivity analysis and visualization code. |
@@ -30,3 +30,16 @@ What we changed or verified: Successfully generated five tables and one figure, 
 [2026-12-10] Task: Q3 campus event analysis and results verification |
 What ChatGPT did: Wrote the statistical analysis notebook and reviewed the four generated results tables, including model diagnostics, regression estimates, permutation tests and sensitivity comparisons. |
 What we changed or verified: Confirmed all six models converged, all required comparisons were completed, and identified limitations concerning temporal dependence and multiple comparisons.
+
+[2026-12-10] Task: Q3 main narrative results section |
+What ChatGPT did: Drafted the interpretation of Q3 results using the generated statistical tables and matched the existing narrative format. |
+What we changed or verified: Cross-checked regression estimates, confidence intervals, adjusted p-values, football sensitivity results and statistical caveats against the saved CSV files.
+
+[2026-12-10] Task: Quarto website configuration and deployment |
+What ChatGPT did: Wrote the Quarto configuration and homepage, and incorporated Philip's updated GitHub Actions workflow. |
+What we changed or verified: Successfully rendered all eight available pages locally, verified HTML outputs and reviewed Quarto's automatic gitignore change.
+
+[2026-12-10] Task: Author contributions and personal reflection |
+What ChatGPT did: Drafted both sections based on Darren's completed tasks and experiences throughout the project. |
+What we changed or verified: Darren reviewed the drafts for accuracy and consistency with his actual contributions and personal experiences.
+
