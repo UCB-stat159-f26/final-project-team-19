@@ -30,3 +30,20 @@ What we changed or verified: Successfully generated five tables and one figure, 
 [2026-12-10] Task: Q3 campus event analysis and results verification |
 What ChatGPT did: Wrote the statistical analysis notebook and reviewed the four generated results tables, including model diagnostics, regression estimates, permutation tests and sensitivity comparisons. |
 What we changed or verified: Confirmed all six models converged, all required comparisons were completed, and identified limitations concerning temporal dependence and multiple comparisons.
+
+[2026-12-10] Task: Q1 results interpretation and model robustness | What ChatGPT did: Reviewed notebook outputs, interpreted cross-correlations and IRRs, identified residual autocorrelation, and drafted a lagged-outcome robustness check |
+What we changed or verified: Confirmed all three original models converged, verified dataset totals, and reviewed overdispersion and residual diagnostics; robustness results pending.
+
+[2026-12-10] Task: Q1 robustness verification and results narrative |
+What ChatGPT did: Interpreted lagged-outcome robustness results and drafted the main narrative results section using actual regression and cross-correlation outputs |
+What we changed or verified: Confirmed that the same-day responsive association remains similar after controlling for previous-day stops.
+
+[2026-12-10] Task: Q1 statistical functions | What ChatGPT did: Helped write cross-correlation, calendar adjustment, and negative binomial regression functions | What we changed or verified: Executed the functions on the processed datasets and verified model convergence.
+
+[2026-12-10] Task: Unit testing and debugging | What ChatGPT did: Wrote synthetic unit tests and helped resolve missing imports and terminal directory errors | What we changed or verified: Checked function behavior using known simulated relationships and seed 159.
+
+[2026-12-10] Task: Q1 analysis notebook | What ChatGPT did: Wrote code for daily aggregation, visualization, regression, overdispersion diagnostics, and residual autocorrelation | What we changed or verified: Verified dataset totals and executed the three regression models.
+
+[2026-12-10] Task: Model robustness | What ChatGPT did: Suggested and implemented a previous-day stop count control | What we changed or verified: Confirmed that the primary responsive stop association remained consistent.
+
+[2026-12-10] Task: Results narrative | What ChatGPT did: Interpreted statistical outputs, drafted the Q1 results section, and helped troubleshoot table display | What we changed or verified: Compared interpretations against actual notebook outputs and acknowledged statistical limitations.
