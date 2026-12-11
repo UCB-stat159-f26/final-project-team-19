@@ -1,0 +1,16 @@
+call_type,count
+CFS SEC - Security Check,33611
+CFS 415 - Disturbance,29122
+CFS T - Traffic Stop,21170
+CFS 1033A - Audible Alarm,20659
+CFS 1042 - Welfare Check,15635
+CFS W911 - Wireless 911,14991
+CFS 484 - Theft,12828
+CFS 415E - Noise Disturbance,12518
+CFS PRKVIO - Parking Violation,10732
+CFS ADVICE - Advice,10720
+CFS SUSCIR - Susp. Circ.,9890
+CFS AID - Aid to Citizen,8587
+CFS 602L - Trespassing,8097
+CFS SUSPER - Susp. Person,7270
+CFS 459A - Auto Burglary,6737
