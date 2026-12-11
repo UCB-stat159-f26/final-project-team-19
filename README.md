@@ -9,7 +9,7 @@
 
 Police stops are partly proactive (officers choose where and when to stop people) and partly reactive (a response to calls from the public and to reported crime). We use three datasets from the [Berkeley Police Transparency Hub](https://bpd-transparency-initiative-berkeleypd.hub.arcgis.com) to ask how closely enforcement tracks demand in time.
 
-1. **Q1: Do calls lead stops?** Cross-correlation of daily public calls and daily stops at lags 0 to 14 days, and a negative binomial regression of stops on lagged calls with day-of-week and month controls. *(Tiffany)*
+1. **Q1: Do calls lead stops?** Cross-correlation of daily public calls and daily stops at lags 0 to 14 days, and a negative binomial regression of stops on lagged calls with day-of-week, month and year controls. *(Tiffany)*
 2. **Q2: Does enforcement follow demand across the week?** Hour-of-week profiles of public calls, crime cases and stops, compared with the Jensen-Shannon divergence and week-block bootstrap intervals. *(Philip)*
 3. **Q3: Do campus events change activity?** Calls, stops and crimes on Cal home football days, welcome periods, RRR week and finals week, compared with matched non-event days, using a negative binomial regression and a permutation test. *(Darren)*
 
@@ -62,6 +62,8 @@ notebooks/       01_clean_stops  02_clean_calls  03_clean_crime
 src/             common.py (Philip), stops_lag.py (Tiffany), calls_events.py (Darren), fetch_data.py
 tests/           pytest tests, one file per src module
 outputs/         figures/ and tables/ written by the notebooks and read by 07_main_narrative
+_quarto.yml      website configuration; index.qmd is the home page
+.github/         workflows/publish.yml renders and deploys the website
 ```
 
 ## Install, run, test
@@ -77,6 +79,10 @@ make all                    # run every notebook in numeric order (also runs `ma
 On UC Berkeley Datahub, packages installed in a session may not persist, so run `make env` and choose the **Python (bpd-final)** kernel. On Binder, the environment is built from `environment.yml` automatically. Click the badge above.
 
 Every stochastic step uses a fixed seed (159).
+
+## Website
+
+The website is built with Quarto from the stored notebook outputs (notebooks are not re-executed during the build). On every push to `main`, the GitHub Actions workflow `.github/workflows/publish.yml` renders it and deploys it to GitHub Pages. To preview it locally, run `quarto preview` from the repository root.
 
 ## License
 
