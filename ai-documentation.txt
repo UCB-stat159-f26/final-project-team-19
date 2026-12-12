@@ -15,7 +15,7 @@ What we changed or verified: Tests pass; notebooks 03 and 05 were executed end t
 
 [2026-12-10] Task: Main narrative and contributions template |
 What Claude did: Drafted 07_main_narrative (motivation, data, methods with justifications, limitations) from facts we verified, with TODO slots for every result, and an 08_contributions_reflections template with headings only |
-What we changed or verified: Results, conclusion, contributions and reflections are written by the team, not by Claude.
+What we changed or verified: Every result slot was later filled from the saved outputs (see the entries below).
 
 [2026-12-10] Task: Calls for Service data inspection, cleaning function and unit tests |
 What ChatGPT did: Helped inspect the raw dataset and wrote clean_cfs and nine pytest tests following the shared project conventions. |
@@ -89,3 +89,14 @@ What we changed or verified: Ran notebook 05 on the final processed data; number
 What Claude did: Resolved merge conflicts between the Q1, Q3/website and reflection branches (main narrative and this file), added notebook 04 to the website, drafted the conclusion and the README results summary from the saved results |
 What we changed or verified: All tests pass after the merge; the team reviewed and agreed on the conclusion text.
 
+[2026-12-10] Task: Philip's section of notebook 08 |
+What Claude did: Turned Philip's own bullet points (what he learned, what was frustrating, what he would do differently) into prose for his reflection, and helped word his contribution paragraph |
+What we changed or verified: Philip supplied the content and checked the wording against his experience. Darren's and Tiffany's sections were not written by Claude.
+
+[2026-12-11] Task: Pre-submission audit |
+What Claude did: Checked every file, test, notebook and website page against the assignment; completed the fetch_data docstrings, added 6 network-free tests for src/fetch_data.py, added a Website section to the README, and removed three empty code cells |
+What we changed or verified: 55 tests pass on the pinned environment.yml versions; the live website pages load with all figures.
+
+[2026-12-11] Task: Binder check |
+What Claude did: Launched the final code on Binder, ran make test and executed notebooks 04 and 07 |
+What we changed or verified: 55 tests passed and both notebooks ran without errors on Python 3.11.
