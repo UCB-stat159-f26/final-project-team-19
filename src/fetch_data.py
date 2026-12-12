@@ -90,7 +90,27 @@ def fetch_feature_layer(layer_url, page_size=1000, pause=0.1, session=None):
 
 
 def download_csv(url, dest, session=None):
-    """Stream a CSV file from ``url`` to ``dest`` (a pathlib.Path); returns ``dest``."""
+    """Stream a file from ``url`` to ``dest`` without loading it into memory.
+
+    Parameters
+    ----------
+    url : str
+        Direct download URL, for example a Hub item's ``/data`` endpoint.
+    dest : pathlib.Path
+        Local path to write. An existing file is overwritten.
+    session : requests.Session or None
+        Optional session to reuse connections.
+
+    Returns
+    -------
+    pathlib.Path
+        ``dest``, after the download finishes.
+
+    Raises
+    ------
+    requests.HTTPError
+        If the server answers with an error status.
+    """
     session = session or requests.Session()
     with session.get(url, stream=True, timeout=300) as resp:
         resp.raise_for_status()
@@ -101,6 +121,21 @@ def download_csv(url, dest, session=None):
 
 
 def main(argv=None):
+    """Download every raw file listed in ``CSV_ITEMS`` and ``FEATURE_SERVICES``.
+
+    Files that already exist in ``data/raw/`` are skipped unless ``--force``
+    is given.
+
+    Parameters
+    ----------
+    argv : list of str or None
+        Command-line arguments; ``None`` reads them from ``sys.argv``.
+
+    Returns
+    -------
+    int
+        Exit status, 0 on success.
+    """
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--force", action="store_true", help="re-download existing files")
     args = parser.parse_args(argv)
